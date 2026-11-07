@@ -6,6 +6,7 @@ license="MIT"
 modId="xaeroheadtracker"
 version="${version}"
 displayName="Xaero Head Tracker"
+authors="souhou"
 description="Suivi des têtes de joueurs sur la carte Xaero."
 
 # --- AJOUTE CES DEUX LIGNES ICI ---
