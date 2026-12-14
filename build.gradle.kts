@@ -14,6 +14,7 @@ class Versions(
 
 val mc: String = stonecutter.current.version
 val v = mapOf(
+    "26.4" to Versions("0.169.4+26.4", "1.47.6", "26.4", 25, "0.20.1", "26.6.5"),
     "26.3" to Versions("0.163.0+26.3", "1.47.2", "26.3", 25, "0.19.5", "26.6.2"),
     "26.2" to Versions("0.153.0+26.2", "1.41.3", "26.2", 25, "0.19.3", "26.6.2"),
     "1.21.11" to Versions("0.141.6+1.21.11", "1.47.2", "1.4.194", 21, "0.19.3", "26.6.2"),
@@ -72,7 +73,7 @@ dependencies {
     // -Pminimap : lance le jeu de test avec la Minimap
     if (project.hasProperty("minimap")) modLocalRuntime("xaero.minimap:xaerominimap-fabric-$mc:${v.minimap}") { isTransitive = false }
 
-    // Faux joueurs pour tester le multijoueur avec un seul client (/player Bob spawn), hors du jar publié
+    // Faux joueurs pour tester le multijoueur avec un seul client (/player Bob spawn), hors du jar publiÃ©
     modLocalRuntime("maven.modrinth:carpet:${v.carpet}")
 }
 

@@ -350,7 +350,9 @@ public class XaeroHeadTrackerClient implements ClientModInitializer {
 					}
 
 					@Override
-					//? if >=26 {
+					//? if >=26.4 {
+					/*protected void extractContents(GuiGraphicsExtractor guiGraphics) {
+					*///?} else if >=26 {
 					protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
 					//?} else if >=1.21.11 {
 					/*protected void renderContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
@@ -395,12 +397,20 @@ public class XaeroHeadTrackerClient implements ClientModInitializer {
 				boutonOeil.setTooltip(Tooltip.create(Component.translatable("gui.xaeroheadtracker.open_settings_tooltip", toucheParametres.getTranslatedKeyMessage().copy().withStyle(ChatFormatting.DARK_GREEN))));
 
 				// 2. RENDU FORCÉ À LA TOUTE FIN : On dessine par-dessus la carte de Xaero sans widget plein écran
+				//? if >=26.4 {
+				/*ScreenEvents.afterExtract(screen).register((s, guiGraphics) -> {
+				*///?} else {
 				ScreenEvents.afterExtract(screen).register((s, guiGraphics, mouseX, mouseY, partialTick) -> {
+				//?}
 					// World Map 1.41.3 (Fabric 26.2) n'a pas GuiMap.hiddenUI
 					//? if >=26.3 || <26 {
 					if (!GuiMap.hiddenUI) {
 					//?}
+						//? if >=26.4 {
+						/*boutonOeil.extractRenderState(guiGraphics);
+						*///?} else {
 						boutonOeil.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+						//?}
 						// Cet evenement passe apres le rendu des infobulles de l'ecran : on affiche la notre tout de suite
 						//? if >=26 {
 						guiGraphics.extractDeferredElements(mouseX, mouseY, partialTick);

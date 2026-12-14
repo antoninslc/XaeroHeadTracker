@@ -14,7 +14,7 @@ plugins {
 
 stonecutter {
     create(rootProject) {
-        versions("26.3", "26.2", "1.21.11", "1.21.1")
+        versions("26.4", "26.3", "26.2", "1.21.11", "1.21.1")
         // Le code de src/ est ecrit pour cette version
         vcsVersion = "26.3"
     }

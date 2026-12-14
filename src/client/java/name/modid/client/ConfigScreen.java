@@ -326,18 +326,35 @@ public class ConfigScreen extends Screen {
     }
 
     @Override
+    //? if >=26.4 {
+    /*public void extractBackground(GuiGraphicsExtractor graphics) {
+    *///?} else {
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    //?}
         // Avec la carte derriere, on dessine notre propre voile (pas de flou)
         if (ecranPrecedent == null) {
+            //? if >=26.4 {
+            /*super.extractBackground(graphics);
+            *///?} else {
             super.extractBackground(graphics, mouseX, mouseY, partialTick);
+            //?}
         }
     }
 
     @Override
+    //? if >=26.4 {
+    /*public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
+    *///?} else {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    //?}
         if (ecranPrecedent != null) {
             // La carte reste visible derriere, comme pour les ecrans de Xaero ; souris hors ecran pour qu'elle ne reagisse pas
+            //? if >=26.4 {
+            /*graphics.extractWithoutMouse(() -> ecranPrecedent.extractRenderState(graphics));
+            *///?} else {
             ecranPrecedent.extractRenderState(graphics, -1, -1, partialTick);
+            //?}
             //? if <1.21.11 {
             /*// La fleche du joueur ecrit dans le tampon de profondeur : on le vide pour que notre voile passe devant
             graphics.flush();
@@ -345,7 +362,11 @@ public class ConfigScreen extends Screen {
             *///?}
             graphics.fill(0, 0, this.width, this.height, 0x90000000);
         }
+        //? if >=26.4 {
+        /*super.extractRenderState(graphics);
+        *///?} else {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        //?}
 
         // Titre
         graphics.centeredText(this.font, this.title, this.width / 2, 10, 0xFFFFFFFF);
