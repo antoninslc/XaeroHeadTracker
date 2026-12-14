@@ -23,9 +23,9 @@ import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.DefaultPlayerSkin;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -239,8 +239,8 @@ public class XaeroHeadTrackerClient {
 								}))
 								// Cree plusieurs bots autour du joueur : 2 sur 3 en ligne, les autres deconnectes depuis quelques minutes
 								.then(Commands.literal("many")
-										.then(Commands.argument("nombre", IntegerArgumentType.integer(1, 100)).executes(ctx -> {
-											int nombre = IntegerArgumentType.getInteger(ctx, "nombre");
+										.then(Commands.argument("nombre", IntegerArgument.integer(1, 100)).executes(ctx -> {
+											int nombre = IntegerArgument.getInteger(ctx, "nombre");
 											var player = Minecraft.getInstance().player;
 											if (player == null) return 0;
 											String dim = player.level().dimension().identifier().toString();
@@ -304,12 +304,12 @@ public class XaeroHeadTrackerClient {
 					}
 
 					@Override
-					protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+					protected void extractContents(GuiGraphicsExtractor guiGraphics) {
 						// Comme les boutons de Xaero : au survol, -1 pixel vers le haut et teinte plus sombre
 						int decalageY = this.isHovered() ? -1 : 0;
 						int teinte = this.isHovered() ? 0xFFE6E6E6 : 0xFFFCFCFC;
 						guiGraphics.blit(
-								RenderPipelines.GUI_TEXTURED,
+								GuiPipeline.TEXTURED,
 								EYE_TEXTURE,
 								this.getX(), this.getY() + decalageY,
 								0.0F, 0.0F,
@@ -336,15 +336,12 @@ public class XaeroHeadTrackerClient {
 
 			// Les tetes sont dessinees par GuiMapMixin (avant les boutons et cadres de Xaero)
 			GuiGraphicsExtractor guiGraphics = event.getGuiGraphics();
-			int mouseX = event.getMouseX();
-			int mouseY = event.getMouseY();
-			float partialTick = event.getPartialTick();
 
 			// F1 : l'oeil disparait comme les boutons de Xaero
 			if (boutonOeilActif != null && !GuiMap.hiddenUI) {
-				boutonOeilActif.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+				boutonOeilActif.extractRenderState(guiGraphics);
 				// Cet evenement passe apres le rendu des infobulles de l'ecran : on affiche la notre tout de suite
-				guiGraphics.extractDeferredElements(mouseX, mouseY, partialTick);
+				guiGraphics.extractDeferredElements();
 			}
 		}
 
@@ -444,7 +441,7 @@ public class XaeroHeadTrackerClient {
 
 				if (ModConfig.INSTANCE.showHeads) {
 					guiGraphics.blit(
-							RenderPipelines.GUI_TEXTURED,
+							GuiPipeline.TEXTURED,
 							skinTextureToUse,
 							(int) drawX - headSize / 2, (int) drawY - headSize / 2,
 							8.0F, 8.0F,

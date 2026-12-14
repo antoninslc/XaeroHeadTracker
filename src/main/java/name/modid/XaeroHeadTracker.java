@@ -1,6 +1,6 @@
 package name.modid;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -54,7 +54,7 @@ public class XaeroHeadTracker {
 
 	// Permet à l'admin de couper tout le partage du serveur ; le choix de chaque joueur reste en mémoire
 	public static final DeferredHolder<GameRule<?>, GameRule<Boolean>> PARTAGE_AUTORISE = REGLES.register("allow_sharing",
-			() -> new GameRule<>(GameRuleCategory.MISC, GameRuleType.BOOL, BoolArgumentType.bool(), GameRuleTypeVisitor::visitBoolean,
+			() -> new GameRule<>(GameRuleCategory.MISC, GameRuleType.BOOL, BooleanArgument.INSTANCE, GameRuleTypeVisitor::visitBoolean,
 					Codec.BOOL, autorise -> autorise ? 1 : 0, true, FeatureFlagSet.of()));
 
 	private boolean partageEtaitAutorise = true;

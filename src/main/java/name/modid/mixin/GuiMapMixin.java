@@ -15,7 +15,7 @@ import xaero.map.gui.GuiMap;
 public class GuiMapMixin {
 	// Juste avant les boutons de Xaero : leurs survols et cadres sont dessines apres et passent par-dessus les tetes
 	@Inject(method = "extractRenderState", at = @At("HEAD"))
-	private void xaeroheadtracker$tetes(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+	private void xaeroheadtracker$tetes(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if ((Object) this instanceof GuiMap carte) {
 			XaeroHeadTrackerClient.dessinerTetes(Minecraft.getInstance(), carte, graphics);
 		}

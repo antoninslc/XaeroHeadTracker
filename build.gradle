@@ -57,7 +57,7 @@ dependencies {
 	// NeoForge gère automatiquement la dépendance Minecraft
 	implementation "xaero.map:xaeroworldmap-neoforge-${project.minecraft_version}:${project.xaeroworldmap_version}"
 	// Radar de la Minimap lu par RadarMinimap ; absent du jar
-	compileOnly("xaero.minimap:xaerominimap-neoforge-${project.minecraft_version}:26.6.2") { transitive = false }
+	compileOnly("xaero.minimap:xaerominimap-neoforge-${project.minecraft_version}:26.6.5") { transitive = false }
 }
 
 processResources {

@@ -8,7 +8,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -308,21 +308,22 @@ public class ConfigScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         // Avec la carte derriere, on dessine notre propre voile (pas de flou)
         if (ecranPrecedent == null) {
-            super.extractBackground(graphics, mouseX, mouseY, partialTick);
+            super.extractBackground(graphics);
         }
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         if (ecranPrecedent != null) {
             // La carte reste visible derriere, comme pour les ecrans de Xaero ; souris hors ecran pour qu'elle ne reagisse pas
-            ecranPrecedent.extractRenderState(graphics, -1, -1, partialTick);
+            graphics.extractWithoutMouse(() -> ecranPrecedent.extractRenderState(graphics));
             graphics.fill(0, 0, this.width, this.height, 0x90000000);
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
 
         // Titre
         graphics.centeredText(this.font, this.title, this.width / 2, 10, 0xFFFFFFFF);
@@ -374,8 +375,8 @@ public class ConfigScreen extends Screen {
         Identifier peau = l.peau != null ? l.peau : DefaultPlayerSkin.get(l.uuid).body().texturePath();
         int teteX = listeX + 4;
         int teteY = y + (HAUTEUR_LIGNE - TAILLE_TETE) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, peau, teteX, teteY, 8.0F, 8.0F, TAILLE_TETE, TAILLE_TETE, 8, 8, 64, 64);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, peau, teteX, teteY, 40.0F, 8.0F, TAILLE_TETE, TAILLE_TETE, 8, 8, 64, 64);
+        graphics.blit(GuiPipeline.TEXTURED, peau, teteX, teteY, 8.0F, 8.0F, TAILLE_TETE, TAILLE_TETE, 8, 8, 64, 64);
+        graphics.blit(GuiPipeline.TEXTURED, peau, teteX, teteY, 40.0F, 8.0F, TAILLE_TETE, TAILLE_TETE, 8, 8, 64, 64);
 
         // Pseudo (gris si hors ligne)
         int couleur = l.enLigne ? 0xFFFFFFFF : 0xFF808080;
