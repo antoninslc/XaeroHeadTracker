@@ -22,8 +22,10 @@ One branch per loader and Minecraft version; Fabric builds all its versions from
 | Fabric | 1.21.11 | `v2/fabric/all` | 2.3.0 |
 | Fabric | 26.2 | `v2/fabric/all` | 2.3.0 |
 | Fabric | 26.3 | `v2/fabric/all` | 2.3.0 |
+| Fabric | 26.4 | `v2/fabric/all` | 2.3.0 (beta) |
 | NeoForge | 1.21.1 | `v2/neoforge/1.21.1` | 2.3.0 |
 | NeoForge | 26.3 | `v2/neoforge/26.3` | 2.3.0 |
+| NeoForge | 26.4 | `v2/neoforge/26.4` | 2.3.0 (beta) |
 | Forge | 1.20.1 | `v2/forge/1.20.1` | 2.3.0 |
 
 Jars for each release are attached to the [GitHub releases](../../releases), with one tag per version (for example `2.3.0`).
